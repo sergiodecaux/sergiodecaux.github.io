@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | Dev</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Экран входа -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-box">
+            <div class="login-header">
+                <span class="logo">&lt;admin/&gt;</span>
+                <p>Введите пароль для доступа</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="password">// password:</label>
+                    <input type="password" id="password" placeholder="••••••••" autocomplete="off">
+                </div>
+                <button type="submit" class="btn-login">
+                    <span>Войти</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+                <p id="login-error" class="error-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Админ-панель -->
+    <div id="admin-panel" class="admin-panel hidden">
+        
+        <!-- Сайдбар -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">&lt;dev/&gt;</a>
+                <span class="badge">Admin</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-section="projects">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/>
+                    </svg>
+                    <span>Проекты</span>
+                    <span class="count" id="projects-count">0</span>
+                </button>
+                <button class="nav-item" data-section="blog">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                    </svg>
+                    <span>Блог</span>
+                    <span class="count" id="blog-count">0</span>
+                </button>
+                <button class="nav-item" data-section="settings">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                    </svg>
+                    <span>Настройки</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="btn-logout">
+                    <svg viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="currentColor" d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                    </svg>
+                    <span>Выйти</span>
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Основной контент -->
+        <main class="main-content">
+            
+            <!-- Секция: Проекты -->
+            <section id="section-projects" class="content-section active">
+                <div class="section-header">
+                    <h1>&gt; Проекты</h1>
+                    <button id="add-project-btn" class="btn-add">
+                        <span>+</span> Добавить проект
+                    </button>
+                </div>
+                
+                <div id="projects-list" class="items-list">
+                    <!-- Проекты загружаются через JS -->
+                </div>
+            </section>
+            
+            <!-- Секция: Блог -->
+            <section id="section-blog" class="content-section">
+                <div class="section-header">
+                    <h1>&gt; Блог</h1>
+                    <button id="add-post-btn" class="btn-add">
+                        <span>+</span> Добавить статью
+                    </button>
+                </div>
+                
+                <div id="blog-list" class="items-list">
+                    <!-- Статьи загружаются через JS -->
+                </div>
+            </section>
+            
+            <!-- Секция: Настройки -->
+            <section id="section-settings" class="content-section">
+                <div class="section-header">
+                    <h1>&gt; Настройки</h1>
+                </div>
+                
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>🔐 Сменить пароль</h3>
+                        <form id="change-password-form">
+                            <div class="input-group">
+                                <label>Новый пароль:</label>
+                                <input type="password" id="new-password" placeholder="Минимум 4 символа">
+                            </div>
+                            <div class="input-group">
+                                <label>Подтвердите:</label>
+                                <input type="password" id="confirm-password" placeholder="Повторите пароль">
+                            </div>
+                            <button type="submit" class="btn-save">Сохранить пароль</button>
+                        </form>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <h3>💾 Экспорт / Импорт</h3>
+                        <p>Сохраните данные в файл или загрузите из резервной копии.</p>
+                        <div class="btn-group">
+                            <button id="export-btn" class="btn-outline-small">
+                                ↓ Экспорт данных
+                            </button>
+                            <label class="btn-outline-small">
+                                ↑ Импорт данных
+                                <input type="file" id="import-input" accept=".json" hidden>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card danger">
+                        <h3>⚠️ Сброс данных</h3>
+                        <p>Удалить все проекты и статьи. Это действие необратимо!</p>
+                        <button id="reset-btn" class="btn-danger">Сбросить всё</button>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+
+    <!-- Модальное окно: Редактор проекта -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="project-modal-title">Новый проект</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="project-form">
+                <input type="hidden" id="project-id">
+                
+                <div class="input-group">
+                    <label for="project-title">Название *</label>
+                    <input type="text" id="project-title" placeholder="Мой крутой проект" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="project-description">Описание *</label>
+                    <textarea id="project-description" rows="3" placeholder="Краткое описание проекта..." required></textarea>
+                </div>
+                
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="project-category">Категория *</label>
+                        <select id="project-category" required>
+                            <option value="web">Веб</option>
+                            <option value="telegram">Telegram</option>
+                            <option value="bot">Бот</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="project-tags">Теги (через запятую)</label>
+                        <input type="text" id="project-tags" placeholder="Python, React, API">
+                    </div>
+                </div>
+                
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="project-link">Ссылка на проект</label>
+                        <input type="url" id="project-link" placeholder="https://...">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="project-github">GitHub</label>
+                        <input type="url" id="project-github" placeholder="https://github.com/...">
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel modal-close">Отмена</button>
+                    <button type="submit" class="btn-save">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Редактор статьи -->
+    <div id="post-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="post-modal-title">Новая статья</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="post-form">
+                <input type="hidden" id="post-id">
+                
+                <div class="input-group">
+                    <label for="post-title">Заголовок *</label>
+                    <input type="text" id="post-title" placeholder="Как я создал..." required>
+                </div>
+                
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="post-date">Дата *</label>
+                        <input type="date" id="post-date" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="post-tag">Тег</label>
+                        <input type="text" id="post-tag" placeholder="MVP, Tutorial...">
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="post-url">Ссылка на статью</label>
+                    <input type="url" id="post-url" placeholder="https://...">
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel modal-close">Отмена</button>
+                    <button type="submit" class="btn-save">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="toast-container"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
